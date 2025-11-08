@@ -1,0 +1,32 @@
+
+services:
+  node1:
+    image: raft-node
+    container_name: node1
+    command: python -u raft_node.py --port 8001 --peers http://node2:8002,http://node3:8003 --hostName node1
+    ports:
+      - "8001:8001"
+    networks:
+      - raft-net
+
+  node2:
+    image: raft-node
+    container_name: node2
+    command: python -u raft_node.py --port 8002 --peers http://node1:8001,http://node3:8003 --hostName node2
+    ports:
+      - "8002:8002"
+    networks:
+      - raft-net
+
+  node3:
+    image: raft-node
+    container_name: node3
+    command: python -u raft_node.py --port 8003 --peers http://node1:8001,http://node2:8002 --hostName node3
+    ports:
+      - "8003:8003"
+    networks:
+      - raft-net
+
+networks:
+  raft-net:
+    driver: bridge
